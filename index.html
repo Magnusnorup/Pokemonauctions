@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NordBid — Own What Others Can't</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --dark2: #161616;
+      --charcoal: #1e1e1e;
+      --charcoal2: #252525;
+      --gold: #c9a84c;
+      --gold-light: #e2c47a;
+      --gold-dark: #a07830;
+      --white: #f5f0e8;
+      --white-dim: rgba(245,240,232,0.65);
+      --white-faint: rgba(245,240,232,0.32);
+      --border: rgba(201,168,76,0.2);
+      --border-subtle: rgba(255,255,255,0.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 400; line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 72px;
+      background: rgba(10,10,10,0.85); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; letter-spacing: 0.06em; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white-dim); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+    .btn-nav-ghost { padding: 8px 20px; border: 1px solid var(--gold); border-radius: 2px; color: var(--gold) !important; font-size: 12px !important; transition: background 0.2s, color 0.2s !important; }
+    .btn-nav-ghost:hover { background: rgba(201,168,76,0.1); }
+    .btn-nav-solid { padding: 8px 20px; background: var(--gold); border-radius: 2px; color: var(--black) !important; font-size: 12px !important; font-weight: 600 !important; transition: background 0.2s !important; }
+    .btn-nav-solid:hover { background: var(--gold-light) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--white); transition: 0.3s; }
+    .mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 99; background: rgba(10,10,10,0.97); border-bottom: 1px solid var(--border-subtle); padding: 20px 24px; flex-direction: column; gap: 18px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 14px; color: var(--white-dim); letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); }
+
+    /* HERO */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background: var(--black); }
+    .hero-grain { position: absolute; inset: 0; opacity: 0.45; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); background-size: 250px; animation: grain 7s steps(3) infinite; }
+    @keyframes grain { 0%{background-position:0 0} 33%{background-position:-5% -3%} 66%{background-position:3% 5%} 100%{background-position:0 0} }
+    .hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 60% at 72% 55%, rgba(201,168,76,0.1) 0%, transparent 65%); }
+    .hero-inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; width: 100%; padding: 120px 48px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .hero-eyebrow { display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; }
+    .hero-eyebrow::before { content: ''; display: block; width: 36px; height: 1px; background: var(--gold); }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 6.5vw, 86px); font-weight: 600; line-height: 1.0; letter-spacing: -0.01em; color: var(--white); margin-bottom: 24px; }
+    h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub { font-size: 17px; font-weight: 300; color: var(--white-dim); line-height: 1.7; max-width: 420px; margin-bottom: 44px; }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* BUTTONS */
+    .btn-gold { display: inline-block; padding: 15px 36px; background: var(--gold); color: var(--black); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; border: none; border-radius: 2px; cursor: pointer; position: relative; overflow: hidden; transition: background 0.2s, transform 0.2s; }
+    .btn-gold::after { content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: shimmer 3.5s ease infinite; }
+    @keyframes shimmer { 0%{left:-120%} 55%,100%{left:150%} }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-ghost { display: inline-block; padding: 15px 36px; border: 1px solid rgba(201,168,76,0.45); color: var(--gold); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: border-color 0.2s, background 0.2s, transform 0.2s; }
+    .btn-ghost:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); transform: translateY(-1px); }
+
+    /* HERO SLAB */
+    .hero-visual { display: flex; justify-content: center; align-items: center; position: relative; height: 420px; }
+    .slab-glow { position: absolute; inset: -60px; background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(201,168,76,0.2) 0%, transparent 60%); animation: pulse 4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:0.6} 50%{opacity:1} }
+    .slab { position: relative; z-index: 1; width: 230px; background: linear-gradient(160deg, #2c2c2c 0%, #1c1c1c 50%, #141414 100%); border: 1px solid rgba(201,168,76,0.38); border-radius: 8px; padding: 12px 12px 18px; box-shadow: 0 40px 100px rgba(0,0,0,0.85), 0 0 50px rgba(201,168,76,0.1), inset 0 1px 0 rgba(255,255,255,0.06); transform: rotate(-4deg); transition: transform 0.6s ease; }
+    .slab:hover { transform: rotate(0deg) scale(1.03); }
+    .slab-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 10px; opacity: 0.75; }
+    .slab-img { width: 100%; aspect-ratio: 2.5/3.5; background: linear-gradient(135deg, #1a2a3a 0%, #0d1620 50%, #1a1a2a 100%); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(255,255,255,0.05); position: relative; overflow: hidden; }
+    .slab-img-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 25%, rgba(201,168,76,0.18) 0%, transparent 60%); }
+    .slab-card-name { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--gold); text-align: center; position: relative; z-index: 1; padding: 0 12px; line-height: 1.2; }
+    .slab-card-sub { font-size: 9px; color: var(--white-faint); text-align: center; position: relative; z-index: 1; letter-spacing: 0.1em; text-transform: uppercase; }
+    .slab-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; }
+    .slab-grade-badge { background: var(--gold); color: var(--black); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 2px; }
+    .slab-cert { font-size: 9px; color: var(--white-faint); letter-spacing: 0.06em; }
+    .slab-cert b { color: rgba(201,168,76,0.7); }
+
+    /* SECTIONS */
+    section { padding: 96px 48px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header { margin-bottom: 56px; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+    h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4.5vw, 52px); font-weight: 600; line-height: 1.1; color: var(--white); }
+    .section-sub { font-size: 16px; color: var(--white-dim); margin-top: 14px; font-weight: 300; }
+
+    /* AUCTIONS GRID */
+    #auctions { background: var(--dark); }
+    .auctions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .acard { background: var(--charcoal); border: 1px solid var(--border-subtle); border-radius: 4px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; cursor: pointer; }
+    .acard:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(0,0,0,0.65), 0 0 32px rgba(201,168,76,0.1); border-color: rgba(201,168,76,0.28); }
+    .acard-img { height: 200px; background: linear-gradient(160deg, #1a2535 0%, #0d1520 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .acard-img-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 50% 25%, rgba(201,168,76,0.2) 0%, transparent 65%); }
+    .mini-slab { position: relative; z-index: 1; width: 76px; background: linear-gradient(160deg, #2a2a2a, #1a1a1a); border: 1px solid rgba(201,168,76,0.28); border-radius: 4px; padding: 5px 5px 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.7), 0 0 16px rgba(201,168,76,0.07); }
+    .mini-slab-img { width: 100%; aspect-ratio: 2.5/3.5; background: linear-gradient(135deg, #1a2a3a, #0d1b2a); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 4px; }
+    .mini-slab-grade { background: var(--gold); color: var(--black); font-size: 8px; font-weight: 700; text-align: center; padding: 2px 4px; border-radius: 1px; letter-spacing: 0.04em; }
+    .acard-body { padding: 20px; }
+    .acard-badges { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .badge-grade { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.28); font-size: 11px; font-weight: 600; letter-spacing: 0.07em; padding: 3px 10px; border-radius: 2px; }
+    .badge-pop { font-size: 10px; color: var(--white-faint); letter-spacing: 0.02em; }
+    .acard-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--white); line-height: 1.2; margin-bottom: 16px; }
+    .bid-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px; }
+    .bid-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white-faint); margin-bottom: 4px; }
+    .bid-amount { font-size: 22px; font-weight: 600; color: var(--white); letter-spacing: -0.02em; }
+    .bid-cur { font-size: 13px; color: var(--gold); margin-right: 2px; font-weight: 400; }
+    .bid-count { font-size: 12px; color: var(--white-faint); }
+    .timer-row { display: flex; gap: 3px; align-items: center; padding: 10px 12px; background: rgba(0,0,0,0.35); border: 1px solid var(--border-subtle); border-radius: 3px; margin-bottom: 16px; }
+    .t-unit { flex: 1; text-align: center; }
+    .t-val { display: block; font-size: 18px; font-weight: 600; color: var(--white); line-height: 1; }
+    .t-lbl { display: block; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white-faint); margin-top: 3px; }
+    .t-sep { color: var(--white-faint); font-size: 16px; padding-bottom: 10px; }
+    .btn-bid { display: block; width: 100%; padding: 13px; background: var(--gold); color: var(--black); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; border: none; border-radius: 2px; cursor: pointer; position: relative; overflow: hidden; transition: background 0.2s; }
+    .btn-bid::after { content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent); animation: shimmer 3.5s ease infinite 0.8s; }
+    .btn-bid:hover { background: var(--gold-light); }
+
+    /* DROPS */
+    #drops { background: var(--black); }
+    .drops-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .drop-card { background: var(--charcoal); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 36px 28px; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
+    .drop-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 24px rgba(201,168,76,0.08); border-color: rgba(201,168,76,0.22); }
+    .drop-accent { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold)); }
+    .drop-num { position: absolute; top: 16px; right: 24px; font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 300; color: rgba(201,168,76,0.07); line-height: 1; }
+    .drop-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; opacity: 0.75; }
+    .drop-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--white); margin-bottom: 10px; line-height: 1.15; }
+    .drop-meta { font-size: 13px; color: var(--white-faint); margin-bottom: 28px; }
+    .drop-meta strong { color: var(--gold); }
+    .btn-notify { display: inline-block; padding: 10px 24px; border: 1px solid rgba(201,168,76,0.38); color: var(--gold); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px; cursor: pointer; background: transparent; transition: background 0.2s, border-color 0.2s; }
+    .btn-notify:hover { background: rgba(201,168,76,0.09); border-color: var(--gold); }
+
+    /* TRUST */
+    #trust { background: var(--dark); }
+    .partner-row { display: flex; gap: 16px; margin-bottom: 52px; flex-wrap: wrap; }
+    .partner-badge { padding: 10px 22px; border: 1px solid var(--border); border-radius: 2px; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; color: var(--gold); background: rgba(201,168,76,0.04); }
+    .pillars { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+    .pillar { padding: 32px; border: 1px solid var(--border-subtle); border-radius: 4px; background: var(--charcoal2); }
+    .pillar-icon { font-size: 26px; margin-bottom: 18px; }
+    .pillar-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+    .pillar-text { font-size: 14px; color: var(--white-dim); line-height: 1.7; font-weight: 300; }
+
+    /* HOW IT WORKS */
+    #how { background: var(--black); }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; }
+    .step { padding: 0 40px; border-right: 1px solid var(--border-subtle); }
+    .step:first-child { padding-left: 0; }
+    .step:last-child { padding-right: 0; border-right: none; }
+    .step-num { font-family: 'Cormorant Garamond', serif; font-size: 80px; font-weight: 300; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(201,168,76,0.35); display: block; margin-bottom: 24px; }
+    .step-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--white); margin-bottom: 14px; }
+    .step-text { font-size: 14px; color: var(--white-dim); line-height: 1.75; font-weight: 300; }
+
+    /* CTA */
+    #cta { background: linear-gradient(170deg, #0d1520 0%, var(--black) 100%); border-top: 1px solid var(--border); }
+    .cta-wrap { max-width: 600px; margin: 0 auto; text-align: center; }
+    .cta-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 5vw, 54px); font-weight: 600; color: var(--white); line-height: 1.1; margin-bottom: 16px; }
+    .cta-sub { font-size: 16px; color: var(--white-dim); margin-bottom: 40px; font-weight: 300; }
+    .cta-form { display: flex; max-width: 460px; margin: 0 auto 14px; }
+    .cta-input { flex: 1; padding: 14px 18px; background: var(--charcoal); border: 1px solid rgba(201,168,76,0.2); border-right: none; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; border-radius: 2px 0 0 2px; outline: none; transition: border-color 0.2s; }
+    .cta-input::placeholder { color: var(--white-faint); }
+    .cta-input:focus { border-color: var(--gold); }
+    .cta-btn { padding: 14px 28px; background: var(--gold); color: var(--black); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border: none; border-radius: 0 2px 2px 0; cursor: pointer; white-space: nowrap; position: relative; overflow: hidden; transition: background 0.2s; }
+    .cta-btn::after { content: ''; position: absolute; top:0; left:-120%; width:60%; height:100%; background: linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent); animation: shimmer 3.5s ease infinite 1.2s; }
+    .cta-btn:hover { background: var(--gold-light); }
+    .cta-note { font-size: 12px; color: var(--white-faint); }
+
+    /* FOOTER */
+    footer { background: var(--dark); border-top: 1px solid var(--border-subtle); padding: 60px 48px 32px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 48px; flex-wrap: wrap; gap: 32px; }
+    .footer-brand {}
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; }
+    .footer-logo span { color: var(--gold); }
+    .footer-tagline { font-size: 11px; color: var(--white-faint); margin-top: 6px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .footer-links { display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
+    .footer-links a { font-size: 13px; color: var(--white-dim); letter-spacing: 0.04em; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; gap: 14px; }
+    .footer-copy { font-size: 12px; color: var(--white-faint); letter-spacing: 0.03em; }
+    .footer-badges { display: flex; gap: 10px; }
+    .fbadge { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; padding: 3px 10px; border: 1px solid rgba(201,168,76,0.22); border-radius: 2px; color: var(--gold); opacity: 0.65; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .auctions-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; padding: 100px 20px 60px; gap: 48px; }
+      .hero-visual { order: -1; height: 320px; }
+      section { padding: 72px 20px; }
+      .auctions-grid { grid-template-columns: 1fr; }
+      .drops-grid { grid-template-columns: 1fr; }
+      .pillars { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; gap: 40px; }
+      .step { padding: 0; border-right: none; border-bottom: 1px solid var(--border-subtle); padding-bottom: 36px; }
+      .step:last-child { border-bottom: none; padding-bottom: 0; }
+      .cta-form { flex-direction: column; }
+      .cta-input { border-right: 1px solid rgba(201,168,76,0.2); border-bottom: none; border-radius: 2px 2px 0 0; }
+      .cta-btn { border-radius: 0 0 2px 2px; }
+      .footer-top { flex-direction: column; }
+      footer { padding: 48px 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Nord<span>Bid</span></a>
+  <div class="nav-links">
+    <a href="auctions.html">Auctions</a>
+    <a href="#how">How It Works</a>
+    <a href="#">About</a>
+    <a href="login.html" class="btn-nav-ghost">Sign In</a>
+    <a href="login.html" class="btn-nav-solid">Register</a>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="auctions.html">Auctions</a>
+  <a href="#how" onclick="closeMobile()">How It Works</a>
+  <a href="#">About</a>
+  <a href="login.html">Sign In</a>
+  <a href="login.html">Register</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Curated · Verified · Rare</div>
+      <h1>Own What<br><em>Others Can't</em></h1>
+      <p class="hero-sub">The Nordic destination for rare, investment-grade collectible cards. Where collectors become investors.</p>
+      <div class="hero-ctas">
+        <a href="auctions.html" class="btn-gold">View Current Auctions</a>
+        <a href="#how" class="btn-ghost">How It Works</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="slab-glow"></div>
+      <div class="slab">
+        <div class="slab-label">PSA Certified · #12834571</div>
+        <div class="slab-img">
+          <div class="slab-img-glow"></div>
+          <div class="slab-card-name">Charizard<br>Base Set</div>
+          <div class="slab-card-sub">1st Edition · Holo Rare</div>
+        </div>
+        <div class="slab-foot">
+          <div class="slab-grade-badge">PSA 10</div>
+          <div class="slab-cert">Cert <b>#12834571</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT AUCTIONS -->
+<section id="auctions">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow">Live Now</div>
+      <h2>Current Auctions</h2>
+      <p class="section-sub">Closing this week — bid with confidence</p>
+    </div>
+    <div class="auctions-grid" id="aGrid"></div>
+  </div>
+</section>
+
+<!-- UPCOMING COLLECTIONS -->
+<section id="drops">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow">Coming Soon</div>
+      <h2>Upcoming Collections</h2>
+      <p class="section-sub">Not just cards — assets. Reserve your place before bidding opens.</p>
+    </div>
+    <div class="drops-grid">
+      <div class="drop-card">
+        <div class="drop-accent"></div>
+        <div class="drop-num">01</div>
+        <div class="drop-eyebrow">Pokémon · Vintage</div>
+        <div class="drop-title">Vintage Pokémon Grails</div>
+        <div class="drop-meta">Bidding opens in <strong>7 days</strong></div>
+        <button class="btn-notify">Notify Me</button>
+      </div>
+      <div class="drop-card">
+        <div class="drop-accent"></div>
+        <div class="drop-num">02</div>
+        <div class="drop-eyebrow">Sports · Basketball</div>
+        <div class="drop-title">NBA Legends</div>
+        <div class="drop-meta">Bidding opens in <strong>14 days</strong></div>
+        <button class="btn-notify">Notify Me</button>
+      </div>
+      <div class="drop-card">
+        <div class="drop-accent"></div>
+        <div class="drop-num">03</div>
+        <div class="drop-eyebrow">Exclusive · Nordic</div>
+        <div class="drop-title">Nordic Exclusives</div>
+        <div class="drop-meta">Bidding opens in <strong>21 days</strong></div>
+        <button class="btn-notify">Notify Me</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow">Authentication</div>
+      <h2>Authentication You Can Trust</h2>
+      <p class="section-sub">Every card on NordBid is independently graded and verified before listing.</p>
+    </div>
+    <div class="partner-row">
+      <div class="partner-badge">PSA</div>
+      <div class="partner-badge">BGS · Beckett</div>
+      <div class="partner-badge">CGC</div>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">◈</div>
+        <div class="pillar-title">Every Card Verified</div>
+        <p class="pillar-text">No raw cards. No exceptions. Every item is professionally graded by PSA, BGS, or CGC before reaching our platform. Own a piece of history with complete confidence.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">◉</div>
+        <div class="pillar-title">Secure Transactions</div>
+        <p class="pillar-text">Full buyer protection on every purchase. Funds held in escrow until delivery confirmed. Insured shipping on all items. Your investment is protected at every step.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">◎</div>
+        <div class="pillar-title">Population Transparency</div>
+        <p class="pillar-text">Full population report data on every listing. Know exactly how many copies exist at each grade level. Make investment decisions with complete market context.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow">The Process</div>
+      <h2>How It Works</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div class="step-title">Browse</div>
+        <p class="step-text">Explore our curated selection of verified, graded cards. Every listing includes full authentication data, population reports, and recent sale history to inform your decision.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <div class="step-title">Bid</div>
+        <p class="step-text">Place your bid with confidence. Real-time updates, no surprises. Set a maximum bid and let our system work for you. Outbid notifications delivered instantly.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <div class="step-title">Win</div>
+        <p class="step-text">Secure payment, insured shipping — yours to keep, display, or trade. Every item ships in professional protective packaging direct to your door across the Nordic region.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="cta">
+  <div class="section-inner">
+    <div class="cta-wrap">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:20px;">Join the Community</div>
+      <h2 class="cta-title">Start Building Your Collection</h2>
+      <p class="cta-sub">Join 1,200+ serious collectors across the Nordic countries. Get early access to exclusive drops before they go live.</p>
+      <form class="cta-form" onsubmit="handleEmail(event)">
+        <input type="email" class="cta-input" placeholder="Your email address" required />
+        <button type="submit" class="cta-btn">Get Early Access</button>
+      </form>
+      <p class="cta-note">No spam. Exclusive drops and market insights only.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Nord<span>Bid</span></div>
+        <div class="footer-tagline">The Nordic Auction House</div>
+      </div>
+      <div class="footer-links">
+        <a href="auctions.html">Auctions</a>
+        <a href="#how">How It Works</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 NordBid — The Nordic Auction House</div>
+      <div class="footer-badges">
+        <div class="fbadge">PSA</div>
+        <div class="fbadge">BGS</div>
+        <div class="fbadge">CGC</div>
+        <div class="fbadge">SSL Secured</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const AUCTIONS = [
+    { name:"Charizard Base Set 1st Edition", grade:"PSA 10", pop:"Pop 120 — PSA 10", bid:"145,000", cur:"DKK", bids:24, hours:42, icon:"🔥" },
+    { name:"Pikachu Illustrator", grade:"PSA 9", pop:"Pop 28 — PSA 9", bid:"389,000", cur:"DKK", bids:11, hours:18, icon:"⚡" },
+    { name:"Blastoise Base Set Holo", grade:"BGS 9.5", pop:"Pop 64 — BGS 9.5", bid:"38,500", cur:"DKK", bids:7, hours:72, icon:"💧" },
+    { name:"Umbreon Gold Star", grade:"PSA 10", pop:"Pop 9 — PSA 10", bid:"92,000", cur:"DKK", bids:19, hours:33, icon:"🌙" },
+    { name:"Michael Jordan 1986 Fleer Rookie", grade:"PSA 8", pop:"Pop 512 — PSA 8", bid:"28,000", cur:"DKK", bids:31, hours:55, icon:"🏀" },
+    { name:"LeBron James 2003 Topps Chrome", grade:"BGS 10", pop:"Pop 3 — BGS 10 Black", bid:"210,000", cur:"DKK", bids:16, hours:88, icon:"👑" }
+  ];
+
+  const endTimes = AUCTIONS.map(a => Date.now() + a.hours * 3600000);
+
+  function renderGrid() {
+    document.getElementById('aGrid').innerHTML = AUCTIONS.map((a,i) => `
+      <div class="acard">
+        <div class="acard-img">
+          <div class="acard-img-glow"></div>
+          <div class="mini-slab">
+            <div class="mini-slab-img">${a.icon}</div>
+            <div class="mini-slab-grade">${a.grade}</div>
+          </div>
+        </div>
+        <div class="acard-body">
+          <div class="acard-badges">
+            <span class="badge-grade">${a.grade}</span>
+            <span class="badge-pop">${a.pop}</span>
+          </div>
+          <div class="acard-name">${a.name}</div>
+          <div class="bid-row">
+            <div>
+              <div class="bid-label">Current Bid</div>
+              <div class="bid-amount"><span class="bid-cur">${a.cur}</span>${a.bid}</div>
+            </div>
+            <div class="bid-count">${a.bids} bids</div>
+          </div>
+          <div class="timer-row" id="tmr${i}">
+            <div class="t-unit"><span class="t-val" id="td${i}">--</span><span class="t-lbl">Days</span></div>
+            <div class="t-sep">:</div>
+            <div class="t-unit"><span class="t-val" id="th${i}">--</span><span class="t-lbl">Hrs</span></div>
+            <div class="t-sep">:</div>
+            <div class="t-unit"><span class="t-val" id="tm${i}">--</span><span class="t-lbl">Min</span></div>
+            <div class="t-sep">:</div>
+            <div class="t-unit"><span class="t-val" id="ts${i}">--</span><span class="t-lbl">Sec</span></div>
+          </div>
+          <button class="btn-bid" onclick="placeBid(this)">Place Bid</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function tick() {
+    endTimes.forEach((end, i) => {
+      const diff = end - Date.now();
+      if (diff <= 0) { ['td','th','tm','ts'].forEach(p => setEl(p+i,'00')); return; }
+      setEl('td'+i, pad(Math.floor(diff/86400000)));
+      setEl('th'+i, pad(Math.floor((diff%86400000)/3600000)));
+      setEl('tm'+i, pad(Math.floor((diff%3600000)/60000)));
+      setEl('ts'+i, pad(Math.floor((diff%60000)/1000)));
+    });
+  }
+  function setEl(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
+  function pad(n){return String(n).padStart(2,'0');}
+
+  function placeBid(btn) { window.location.href='login.html'; }
+
+  function handleEmail(e) {
+    e.preventDefault();
+    const inp = e.target.querySelector('input');
+    const saved = JSON.parse(localStorage.getItem('nb_waitlist')||'[]');
+    if(!saved.includes(inp.value)){saved.push(inp.value);localStorage.setItem('nb_waitlist',JSON.stringify(saved));}
+    alert('You\'re on the list. We\'ll notify you when exclusive drops go live.');
+    inp.value='';
+  }
+
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  renderGrid();
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
